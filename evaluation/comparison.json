@@ -1,0 +1,452 @@
+{
+  "metrics": {
+    "details": {
+      "n": 24,
+      "before": 15,
+      "after": 24,
+      "gained": 9,
+      "lost": 0
+    },
+    "holdout": {
+      "n": 24,
+      "before": 21,
+      "after": 20,
+      "gained": 2,
+      "lost": 3
+    }
+  },
+  "rows": [
+    {
+      "set": "details",
+      "query": "Will a no-show for rented equipment get any refund?",
+      "fact": "missed pickups receive no refund",
+      "old": "Later cancellations receive half the rental fee as store credit. Missed pickups receive no refund.",
+      "new": "Later cancellations receive half the rental fee as store credit. Missed pickups receive no refund.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "May I extend a rental by telephone?",
+      "fact": "call the store before closing",
+      "old": "A late return costs one extra day of rental per overdue day. Call the store before closing to request an extension.",
+      "new": "A late return costs one extra day of rental per overdue day. Call the store before closing to request an extension.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "Does the person whose card was charged have to show up when collecting the rental?",
+      "fact": "cardholder must attend pickup",
+      "old": "A deposit of $100 is held on the payment card when collecting rented gear. The hold is released after the equipment passes inspection.",
+      "new": "The hold is released after the equipment passes inspection. The cardholder must attend pickup.",
+      "old_hit": false,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "How early in the morning can we collect our rental?",
+      "fact": "9 am",
+      "old": "Bring a photo ID and the reservation email to collect rental equipment. Check the kit with a staff member before leaving.",
+      "new": "Check the kit with a staff member before leaving. Pickup starts at 9 am.",
+      "old_hit": false,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "How will I know when my refund has been processed?",
+      "fact": "confirmation email",
+      "old": "After a return passes inspection, refunds reach the original payment method in 5 to 7 business days. The customer receives a confirmation email when the refund is issued.",
+      "new": "The customer receives a confirmation email when the refund is issued. Bank processing times can vary.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "Can I use a voucher code together with a gift card?",
+      "fact": "combined with a gift card",
+      "old": "A discount code can be combined with a gift card. Apply the code at checkout before paying.",
+      "new": "A discount code can be combined with a gift card. Apply the code at checkout before paying.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "Does the support team need my whole credit card number for duplicate billing?",
+      "fact": "never request a full card number",
+      "old": "A second pending card charge may be a temporary authorization. If both charges settle, send support the two transaction dates and the order number.",
+      "new": "If both charges settle, send support the two transaction dates and the order number. Never request a full card number.",
+      "old_hit": false,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "What tax details should we provide for a corporate invoice?",
+      "fact": "business name and tax ID",
+      "old": "To obtain a company invoice, enter the business name and tax ID at checkout. Download the invoice from the order history after dispatch.",
+      "new": "To obtain a company invoice, enter the business name and tax ID at checkout. Download the invoice from the order history after dispatch.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "My tent pole is damaged. Should I ship the entire shelter to the workshop?",
+      "fact": "keep the tent body at home",
+      "old": "A replacement pole section can be shipped separately. Keep the tent body at home.",
+      "new": "A replacement pole section can be shipped separately. Keep the tent body at home.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "I stuffed too much into my backpack and broke the zip. Does the warranty apply?",
+      "fact": "overpacking is excluded",
+      "old": "A backpack zipper with a manufacturing fault is repaired free of charge for two years from purchase. Damage caused by overpacking is excluded.",
+      "new": "A backpack zipper with a manufacturing fault is repaired free of charge for two years from purchase. Damage caused by overpacking is excluded.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "What will I pay for my first inflatable sleeping pad puncture kit?",
+      "fact": "first patch kit is free",
+      "old": "Request a patch kit through the repair form. The first patch kit is free for each sleeping pad.",
+      "new": "Request a patch kit through the repair form. The first patch kit is free for each sleeping pad.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "Does the repair estimate cover postage back to me?",
+      "fact": "return shipping is included",
+      "old": "The technician must obtain approval before charging for extra work. Return shipping is included in the repair quote.",
+      "new": "The technician must obtain approval before charging for extra work. Return shipping is included in the repair quote.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "What evidence should I attach to my tent return if it lets in water?",
+      "fact": "attach photos of the leak",
+      "old": "Do not pack or ship a wet tent. Air-dry the tent completely before sending it back for inspection.",
+      "new": "Include all poles, stakes and the rainfly. If the tent leaked, attach photos of the leak to the return request.",
+      "old_hit": false,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "Does the return clock start when I pre-order or on arrival?",
+      "fact": "when the parcel arrives",
+      "old": "Include the order number and keep the original tags attached. The return window starts when the parcel arrives, even for preorders.",
+      "new": "Include the order number and keep the original tags attached. The return window starts when the parcel arrives, even for preorders.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "What packaging do I need for a hiking boot exchange?",
+      "fact": "original box",
+      "old": "Hiking boots worn only indoors can be exchanged for another size within 14 days of delivery. Boots worn on an outdoor trail are ineligible for a size exchange.",
+      "new": "Boots worn on an outdoor trail are ineligible for a size exchange. Return both boots in their original box.",
+      "old_hit": false,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "How do I receive credit when sending back a gift?",
+      "fact": "credit is issued by email",
+      "old": "Gift recipients can return unused items with a gift receipt for store credit. The original buyer will not be notified.",
+      "new": "The original buyer will not be notified. Credit is issued by email after inspection.",
+      "old_hit": false,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "What information do I give you to report a missing package?",
+      "fact": "order number",
+      "old": "If tracking says delivered but the parcel is missing, check with neighbors and the building reception. Wait 24 hours after the delivery scan before opening a missing parcel case.",
+      "new": "Wait 24 hours after the delivery scan before opening a missing parcel case. Provide the order number when reporting the loss.",
+      "old_hit": false,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "Who should redirect my parcel if the label is already printed?",
+      "fact": "contact the carrier",
+      "old": "A shipping address can be edited until the warehouse prints the shipping label. After that, contact the carrier to request a redirect.",
+      "new": "After that, contact the carrier to request a redirect. Support agents cannot reroute a dispatched order.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "Can you ship an oversized kayak with express delivery?",
+      "fact": "unavailable for oversized kayaks",
+      "old": "Later orders leave on the next business day. Express shipping is unavailable for oversized kayaks.",
+      "new": "Later orders leave on the next business day. Express shipping is unavailable for oversized kayaks.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "Are there different tracking links for a shipment split into multiple boxes?",
+      "fact": "each box has a separate tracking link",
+      "old": "An order may arrive in separate boxes when items ship from different warehouses. Each box has a separate tracking link.",
+      "new": "An order may arrive in separate boxes when items ship from different warehouses. Each box has a separate tracking link.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "When are reward points added to my balance?",
+      "fact": "points appear after dispatch",
+      "old": "Rental fees and delivery charges earn no points. Points appear after dispatch.",
+      "new": "Rental fees and delivery charges earn no points. Points appear after dispatch.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "Can you reinstate my expired points?",
+      "fact": "cannot be restored",
+      "old": "An email reminder goes out 30 days before expiry. Expired points cannot be restored.",
+      "new": "An email reminder goes out 30 days before expiry. Expired points cannot be restored.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "Can the birthday discount be applied to rentals?",
+      "fact": "gear purchases only",
+      "old": "Members receive a $15 birthday voucher by email on the first day of their birthday month. The voucher expires at the end of that month.",
+      "new": "The voucher expires at the end of that month. It is valid for gear purchases only.",
+      "old_hit": false,
+      "new_hit": true
+    },
+    {
+      "set": "details",
+      "query": "Do invited family members keep separate loyalty balances?",
+      "fact": "share one points balance",
+      "old": "Up to four people can share a family membership. The primary member invites others by email from the account settings.",
+      "new": "The primary member invites others by email from the account settings. All members share one points balance.",
+      "old_hit": false,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "My trip was called off a day before rental pickup. What can I claim?",
+      "fact": "half the rental fee",
+      "old": "Cancel a gear rental at least 48 hours before pickup for a full refund. Later cancellations receive half the rental fee as store credit.",
+      "new": "Cancel a gear rental at least 48 hours before pickup for a full refund. Later cancellations receive half the rental fee as store credit.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "What time is the deadline for bringing back hire equipment?",
+      "fact": "6 pm",
+      "old": "Rental equipment is due by 6 pm on the last booked day. A late return costs one extra day of rental per overdue day.",
+      "new": "Rental equipment is due by 6 pm on the last booked day. A late return costs one extra day of rental per overdue day.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "When do I get the security deposit back for my rental?",
+      "fact": "released after the equipment passes inspection",
+      "old": "A deposit of $100 is held on the payment card when collecting rented gear. The hold is released after the equipment passes inspection.",
+      "new": "The hold is released after the equipment passes inspection. The cardholder must attend pickup.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "I booked a rental online, how do I prove it's mine when collecting it?",
+      "fact": "photo ID and the reservation email",
+      "old": "Bring a photo ID and the reservation email to collect rental equipment. Check the kit with a staff member before leaving.",
+      "new": "Bring a photo ID and the reservation email to collect rental equipment. Check the kit with a staff member before leaving.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "Is my refund going to my bank card or my store balance?",
+      "fact": "original payment method",
+      "old": "After a return passes inspection, refunds reach the original payment method in 5 to 7 business days. The customer receives a confirmation email when the refund is issued.",
+      "new": "The customer receives a confirmation email when the refund is issued. Bank processing times can vary.",
+      "old_hit": true,
+      "new_hit": false
+    },
+    {
+      "set": "holdout",
+      "query": "Can I enter a discount after I've paid?",
+      "fact": "before paying",
+      "old": "A discount code can be combined with a gift card. Apply the code at checkout before paying.",
+      "new": "A discount code can be combined with a gift card. Apply the code at checkout before paying.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "Why do I see a second pending payment for the same order?",
+      "fact": "temporary authorization",
+      "old": "A second pending card charge may be a temporary authorization. If both charges settle, send support the two transaction dates and the order number.",
+      "new": "A second pending card charge may be a temporary authorization. If both charges settle, send support the two transaction dates and the order number.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "Can you email me another copy of my business invoice?",
+      "fact": "resend an existing invoice by email",
+      "old": "Download the invoice from the order history after dispatch. Support can resend an existing invoice by email.",
+      "new": "To obtain a company invoice, enter the business name and tax ID at checkout. Download the invoice from the order history after dispatch.",
+      "old_hit": true,
+      "new_hit": false
+    },
+    {
+      "set": "holdout",
+      "query": "Could you send only the broken section of a tent pole?",
+      "fact": "shipped separately",
+      "old": "For a snapped tent pole, send a photo of the break and the tent model number to the repair desk. A replacement pole section can be shipped separately.",
+      "new": "For a snapped tent pole, send a photo of the break and the tent model number to the repair desk. A replacement pole section can be shipped separately.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "Which photos should I include in a pack zipper warranty claim?",
+      "fact": "close-up photo of the zipper",
+      "old": "A backpack zipper with a manufacturing fault is repaired free of charge for two years from purchase. Damage caused by overpacking is excluded.",
+      "new": "Damage caused by overpacking is excluded. Send proof of purchase and a close-up photo of the zipper.",
+      "old_hit": false,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "Where can I apply for a sleeping pad patch?",
+      "fact": "through the repair form",
+      "old": "Request a patch kit through the repair form. The first patch kit is free for each sleeping pad.",
+      "new": "Request a patch kit through the repair form. The first patch kit is free for each sleeping pad.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "Can the workshop charge extra for repairs without telling me?",
+      "fact": "obtain approval",
+      "old": "Workshop repairs usually take 10 business days after the item arrives. The technician must obtain approval before charging for extra work.",
+      "new": "Workshop repairs usually take 10 business days after the item arrives. The technician must obtain approval before charging for extra work.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "Do I need to include the rain cover when returning a tent?",
+      "fact": "rainfly",
+      "old": "Do not pack or ship a wet tent. Air-dry the tent completely before sending it back for inspection.",
+      "new": "Include all poles, stakes and the rainfly. If the tent leaked, attach photos of the leak to the return request.",
+      "old_hit": false,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "Do I need to leave the swing tags on for standard returns?",
+      "fact": "original tags attached",
+      "old": "Include the order number and keep the original tags attached. The return window starts when the parcel arrives, even for preorders.",
+      "new": "Include the order number and keep the original tags attached. The return window starts when the parcel arrives, even for preorders.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "I only tried on my boots at home and the size is wrong. How much time have I got?",
+      "fact": "14 days",
+      "old": "Hiking boots worn only indoors can be exchanged for another size within 14 days of delivery. Boots worn on an outdoor trail are ineligible for a size exchange.",
+      "new": "Hiking boots worn only indoors can be exchanged for another size within 14 days of delivery. Boots worn on an outdoor trail are ineligible for a size exchange.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "Will a gift receipt get me cash for an unused item?",
+      "fact": "store credit",
+      "old": "Gift recipients can return unused items with a gift receipt for store credit. The original buyer will not be notified.",
+      "new": "Gift recipients can return unused items with a gift receipt for store credit. The original buyer will not be notified.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "How long after the delivery scan can I report a package as lost?",
+      "fact": "24 hours",
+      "old": "If tracking says delivered but the parcel is missing, check with neighbors and the building reception. Wait 24 hours after the delivery scan before opening a missing parcel case.",
+      "new": "Wait 24 hours after the delivery scan before opening a missing parcel case. Provide the order number when reporting the loss.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "When is it too late to correct the destination on my shipping order?",
+      "fact": "prints the shipping label",
+      "old": "If tracking says delivered but the parcel is missing, check with neighbors and the building reception. Wait 24 hours after the delivery scan before opening a missing parcel case.",
+      "new": "If tracking says delivered but the parcel is missing, check with neighbors and the building reception. Wait 24 hours after the delivery scan before opening a missing parcel case.",
+      "old_hit": false,
+      "new_hit": false
+    },
+    {
+      "set": "holdout",
+      "query": "When will an express order placed after lunch be dispatched?",
+      "fact": "next business day",
+      "old": "Express orders placed before noon on a weekday ship the same day. Later orders leave on the next business day.",
+      "new": "Express orders placed before noon on a weekday ship the same day. Later orders leave on the next business day.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "Why did my goods arrive in several packages?",
+      "fact": "different warehouses",
+      "old": "An order may arrive in separate boxes when items ship from different warehouses. Each box has a separate tracking link.",
+      "new": "Each box has a separate tracking link. Customers pay the shipping fee only once.",
+      "old_hit": true,
+      "new_hit": false
+    },
+    {
+      "set": "holdout",
+      "query": "How many points do I get per dollar?",
+      "fact": "one point for every dollar",
+      "old": "Trail Club members earn one point for every dollar spent on gear. Rental fees and delivery charges earn no points.",
+      "new": "Trail Club members earn one point for every dollar spent on gear. Rental fees and delivery charges earn no points.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "Will I get advance notice before my points expire?",
+      "fact": "30 days before expiry",
+      "old": "An email reminder goes out 30 days before expiry. Expired points cannot be restored.",
+      "new": "Unused loyalty points expire 12 months after the date they were earned. An email reminder goes out 30 days before expiry.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "When do you send out the birthday offer?",
+      "fact": "first day of their birthday month",
+      "old": "Members receive a $15 birthday voucher by email on the first day of their birthday month. The voucher expires at the end of that month.",
+      "new": "Members receive a $15 birthday voucher by email on the first day of their birthday month. The voucher expires at the end of that month.",
+      "old_hit": true,
+      "new_hit": true
+    },
+    {
+      "set": "holdout",
+      "query": "Where can I invite someone to the family plan?",
+      "fact": "account settings",
+      "old": "Up to four people can share a family membership. The primary member invites others by email from the account settings.",
+      "new": "Up to four people can share a family membership. The primary member invites others by email from the account settings.",
+      "old_hit": true,
+      "new_hit": true
+    }
+  ]
+}
