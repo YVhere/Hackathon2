@@ -142,6 +142,44 @@ def chunks(model, name, data, demo=False):
     return result
 
 
+def rank_key(hit):
+    return (
+        hit["score"] >= REVIEW_THRESHOLD,
+        hit["score"] >= THRESHOLD,
+        hit["rank_score"],
+    )
+
+
+def normalized(text):
+    return " " + " ".join(re.findall(r"\w+", text.casefold())) + " "
+
+
+def select_sentences(model, query, draft, hit):
+    sentences = split_sentences(hit["text"])
+    # An option repeated from the question without support in the source can bias selection.
+    suggestion = normalized(draft)
+    echo = bool(
+        suggestion.strip()
+        and suggestion in normalized(query)
+        and suggestion not in normalized(hit["text"])
+    )
+    if echo:
+        vectors = model.embed([query] + sentences)
+        scores = vectors[1:] @ vectors[0]
+    else:
+        vectors = model.embed(
+            [query, draft or query] + [hit["title"] + ". " + s for s in sentences]
+        )
+        scores = vectors[2:] @ (0.5 * vectors[0] + 0.5 * vectors[1])
+    width = min(2, len(sentences))
+    first = int(
+        np.argmax(
+            [scores[i : i + width].mean() for i in range(len(sentences) - width + 1)]
+        )
+    )
+    return sentences[first : first + width], echo
+
+
 class Library:
     def __init__(self, model, demo=True):
         self.model = model
@@ -175,7 +213,7 @@ class Library:
             self.parts.extend(doc["parts"])
 
     def search(self, query, scope="all", k=3):
-        if not self.parts:
+        if k <= 0 or not self.parts:
             return []
         vector = self.model.embed([query])
         scores, ids = self.index.search(vector, len(self.parts))
@@ -189,50 +227,69 @@ class Library:
                 or scope == part["file"]
             ):
                 hits.append(dict(part, score=float(score)))
-                if len(hits) == k:
+                if len(hits) == max(3, k):
                     break
-        return hits
+        # Resolve near ties within confidence bands. Raw cosine always controls abstention.
+        terms = set(re.findall(r"\b\w{5,}\b", query.casefold()))
+        for h in hits:
+            text = (h["title"] + " " + h["text"]).casefold()
+            overlap = len(terms.intersection(re.findall(r"\b\w{5,}\b", text)))
+            h["rank_score"] = h["score"] + 0.05 * overlap / max(1, len(terms))
+        hits[:3] = sorted(hits[:3], key=rank_key, reverse=True)
+        return hits[:k]
 
-    def answer(self, query, scope="all", reference=None):
+    def answer(self, query, scope="all", reference=None, *, top_k=None):
         start = perf_counter()
-        hits = self.search(query, scope)
-        out = {
-            "query": query,
-            "hits": hits,
-            "summary": "",
-            "draft": "",
-            "selected": [],
-            "threshold": THRESHOLD,
-            "review": bool(hits and THRESHOLD <= hits[0]["score"] < REVIEW_THRESHOLD),
-        }
-        if hits and hits[0]["score"] >= THRESHOLD:
-            # Filter weak runners-up before concatenating evidence for FLAN.
-            evidence = [
-                h for h in hits if h["score"] >= max(THRESHOLD, hits[0]["score"] - 0.12)
-            ]
-            passages = [h["text"] for h in evidence]
-            state = self.model.context(query, passages)
-            draft = self.model.generate(state)
-            out.update(draft=draft, context_count=len(evidence))
-            # Copy complete sentences from the strongest passage to preserve numbers and negations.
-            sentences = split_sentences(hits[0]["text"])
-            vectors = self.model.embed(
-                [query, draft or query]
-                + [hits[0]["title"] + ". " + s for s in sentences]
-            )
-            scores = vectors[2:] @ (0.5 * vectors[0] + 0.5 * vectors[1])
-            # Adjacent sentences keep a rule beside its exception or next action.
-            width = min(2, len(sentences))
-            pairs = [
-                scores[i : i + width].mean() for i in range(len(sentences) - width + 1)
-            ]
-            first = int(np.argmax(pairs))
-            selected = range(first, first + width)
-            out.update(
-                selected=[sentences[i] for i in selected],
-                summary=" ".join(sentences[i] for i in selected),
-            )
+        out = self.answer_batch([query], scope, top_k=top_k)[0]
         out["ms"] = round(1000 * (perf_counter() - start))
         if reference and out["summary"]:
-            out["nll"] = self.model.nll(state, reference)
+            passages = [out["hits"][i]["text"] for i in out["context_indices"]]
+            out["nll"] = self.model.nll(self.model.context(query, passages), reference)
         return out
+
+    def answer_batch(self, queries, scope="all", *, top_k=None):
+        """Up to four independent questions. Fixed k uses all k hits, auto excludes distant matches."""
+        if top_k is not None and (type(top_k) is not int or not 1 <= top_k <= 3):
+            raise ValueError("Choose 1, 2 or 3 context passages.")
+        if not 1 <= len(queries) <= 4:
+            raise ValueError("Provide one to four questions.")
+        results, active, prompts = [], [], []
+        for query in queries:
+            hits = self.search(query, scope)
+            out = {
+                "query": query,
+                "hits": hits,
+                "summary": "",
+                "draft": "",
+                "selected": [],
+                "threshold": THRESHOLD,
+                "context_count": 0,
+                "review": bool(
+                    hits and THRESHOLD <= hits[0]["score"] < REVIEW_THRESHOLD
+                ),
+            }
+            results.append(out)
+            if not hits or hits[0]["score"] < THRESHOLD:
+                continue
+            if top_k is None:
+                floor = max(THRESHOLD, hits[0]["score"] - 0.12)
+                evidence = [h for h in hits if h["score"] >= floor]
+            else:
+                evidence = hits[:top_k]
+            out["context_count"] = len(evidence)
+            out["context_indices"] = [i for i, h in enumerate(hits) if h in evidence]
+            prompts.append((query, [h["text"] for h in evidence]))
+            active.append(out)
+        if active:
+            drafts = self.model.generate_batch(self.model.context_batch(prompts))
+            for out, draft in zip(active, drafts, strict=True):
+                selected, echo = select_sentences(
+                    self.model, out["query"], draft, out["hits"][0]
+                )
+                out.update(
+                    selected=selected,
+                    summary=" ".join(selected),
+                    draft=draft,
+                    ignored_echo=echo,
+                )
+        return results

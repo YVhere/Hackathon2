@@ -99,20 +99,31 @@ class Models:
             )
         return np.vstack(vectors).astype("float32")
 
-    def context(self, query, passages):
-        context = " ".join(passages)
-        # Reserve the question and EOS when passages exceed the encoder window.
-        prefix = self.t5.encode(
-            "Summarize the answer to the question based on this text.",
-            add_special_tokens=False,
-        ).ids
+    def prompt_ids(self, query, passages):
+        # Question-focused FLAN prompt. Reserve space for every selected passage and EOS.
         tail = self.t5.encode(query).ids[:160]
         tail[-1] = 1
-        body = self.t5.encode(context, add_special_tokens=False).ids
-        ids = np.array(
-            [prefix + body[: 512 - len(prefix) - len(tail)] + tail], np.int64
-        )
-        mask = np.ones_like(ids)
+        budget = 512 - len(tail)
+        parts = [self.t5.encode(p, add_special_tokens=False).ids for p in passages]
+        if sum(map(len, parts)) > budget:
+            share = budget // len(parts)
+            spare = budget - sum(min(share, len(p)) for p in parts)
+            for i, part in enumerate(parts):
+                take = min(len(part), share + spare)
+                spare -= max(0, take - share)
+                parts[i] = part[:take]
+        return [token for part in parts for token in part] + tail
+
+    def context(self, query, passages):
+        return self.context_batch([(query, passages)])
+
+    def context_batch(self, prompts):
+        rows = [self.prompt_ids(q, passages) for q, passages in prompts]
+        ids = np.zeros((len(rows), max(map(len, rows))), np.int64)
+        mask = np.zeros_like(ids)
+        for i, row in enumerate(rows):
+            ids[i, : len(row)] = row
+            mask[i, : len(row)] = 1
         hidden = self.encoder.run(None, {"input_ids": ids, "attention_mask": mask})[0]
         return {"encoder_attention_mask": mask, "encoder_hidden_states": hidden}
 
@@ -122,17 +133,33 @@ class Models:
         )[0][0]
 
     def generate(self, state):
-        ids = [0]
+        return self.generate_batch(state)[0]
+
+    def generate_batch(self, state):
+        size = len(state["encoder_attention_mask"])
+        rows = [[0] for _ in range(size)]
+        done = [False] * size
         for _ in range(56):
-            scores = self.logits(state, ids)[-1]
-            for a, b, c in zip(ids, ids[1:], ids[2:]):
-                if [a, b] == ids[-2:]:
-                    scores[c] = -np.inf
-            token = int(scores.argmax())
-            if token == 1:
+            logits = self.decoder.run(
+                ["logits"], dict(state, input_ids=np.array(rows, np.int64))
+            )[0]
+            for i, row in enumerate(rows):
+                if done[i]:
+                    row.append(0)
+                    continue
+                scores = logits[i, -1]
+                for a, b, c in zip(row, row[1:], row[2:]):
+                    if [a, b] == row[-2:]:
+                        scores[c] = -np.inf
+                token = int(scores.argmax())
+                done[i] = token == 1
+                row.append(token)
+            if all(done):
                 break
-            ids.append(token)
-        return self.t5.decode(ids[1:]).strip()
+        return [
+            self.t5.decode(row[1 : row.index(1) if 1 in row else None]).strip()
+            for row in rows
+        ]
 
     def nll(self, state, reference):
         targets = self.t5.encode(reference).ids

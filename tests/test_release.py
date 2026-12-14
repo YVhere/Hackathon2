@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from app import create_app
-from engine import Library
+from engine import Library, rank_key
 from models import HASHES, MODELS, Models, verified
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,7 +67,7 @@ class TestRelease(unittest.TestCase):
                 self.assertEqual(response.status_code, 200)
                 answer = response.get_json()
                 self.assertTrue(answer["hits"])
-                scores = [hit["score"] for hit in answer["hits"]]
+                scores = [rank_key(hit) for hit in answer["hits"]]
                 self.assertEqual(scores, sorted(scores, reverse=True))
                 if answer["summary"]:
                     self.assertIn(answer["summary"], answer["hits"][0]["text"])
