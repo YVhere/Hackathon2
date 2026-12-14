@@ -77,6 +77,13 @@ def create_app(library=None):
             ]
         )
 
+    @app.get("/api/comparison")
+    def comparison():
+        report = json.loads(
+            (Path(__file__).parent / "evaluation/comparison.json").read_text()
+        )
+        return jsonify(report["metrics"])
+
     @app.post("/api/search")
     def search():
         body = request.get_json()
@@ -90,7 +97,7 @@ def create_app(library=None):
                 scope not in ("all", "uploads") and scope not in lib.docs
             ):
                 raise ValueError("Choose a document from the library.")
-            result = lib.answer(q.strip(), scope)
+            result = lib.answer(q.strip(), scope, top_k=body.get("top_k"))
             result.pop("draft", None)
             return jsonify(result)
 

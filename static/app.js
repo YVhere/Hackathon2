@@ -108,12 +108,12 @@ function render(a){
       <div class="line"><h3>${icon('spark')}${review?'Related passage only':'Policy summary'}</h3><button id="copy" ${review?'hidden':''}>${icon('copy')} Copy</button></div>
       ${review ? '<p class="warn">The match is weak. Check whether the policy answers your question or try a more specific search.</p>' : ''}
       <p class="answertext">${esc(a.summary)} <button id="cite" aria-label="View first source">[1]</button></p>
-      <div class="meta"><span>${icon('check')} Extracted from source 1</span><span>${icon('clock')} ${a.ms} ms</span></div>
+      <div class="meta"><span>${icon('check')} Source 1 · Check before replying</span><span>${icon('clock')} ${a.ms} ms</span></div>
       <div class="sourcehead"><h3>Source passage</h3><small id="location"></small></div>
       <div id="excerpt"></div>
     </article>
     <aside class="panel"><h3>Matching passages <span class="num">${a.hits.length}</span></h3><div id="links"></div>
-      <details><summary>How are matches scored?</summary><p>MiniLM compares meaning using cosine similarity. A higher score means closer wording or meaning. Below 0.38 we show no match. From 0.38 to below 0.55 we only offer a passage for review. It does not measure answer accuracy. FLAN-T5 helps select up to two adjacent sentences from the first match. Verify the passage before replying.</p></details>
+      <details><summary>How are matches scored?</summary><p>Numbers show MiniLM cosine similarity. Shared words can break close ties within a score band. FLAN-T5 read ${a.context_count} passage${a.context_count===1?'':'s'}. Auto excludes distant matches. Select Top 3 to include all three if available. Below 0.38 we show no match. From 0.38 to below 0.55 we only offer a passage for review. Similarity does not measure answer accuracy. FLAN-T5 helps select up to two adjacent sentences from the first match. Verify the passage before replying.</p></details>
     </aside>`;
   const select=i=>{
     const h=a.hits[i];
@@ -147,7 +147,7 @@ async function run(){
   $('notice').hidden=true;
   $('results').innerHTML='<div class="panel muted">Searching local documents…</div>';
   try{
-    const a=await api('search',{query:$('query').value,scope:$('scope').value});
+    const a=await api('search',{query:$('query').value,scope:$('scope').value,top_k:$('topk').value==='auto'?null:Number($('topk').value)});
     if(id===version)render(a);
   }catch(e){if(id===version){$('results').innerHTML='';error(e)}}
 }
@@ -157,7 +157,7 @@ $('query').oninput=()=>{
   $('notice').hidden=true;
   $('results').innerHTML='<div class="panel muted">Press Enter or choose Search to see matching passages.</div>';
 };
-$('scope').onchange=()=>{examples();if($('query').value.trim())run();else resetSearch()};
+$('topk').onchange=$('scope').onchange=()=>{examples();if($('query').value.trim())run();else resetSearch()};
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
   $('scope').value='all'; $('query').value=b.dataset.q;run();
 });
@@ -182,11 +182,16 @@ $('drop').ondrop=e=>{e.preventDefault();upload(e.dataTransfer.files[0])};
 async function stats(){
   const m=await api('metrics');
   const stress=await api('stress');
+  const {blind,absent,holdout}=await api('comparison');
   const fields=[[m.queries,'Test questions'],[(100*m['precision@1']).toFixed(0)+'%','Precision @ 1'],[(100*m['recall@3']).toFixed(0)+'%','Recall @ 3'],[m.median_ms+' ms','Median query time']];
   $('stats').innerHTML='<div class="grid">'+fields.map(([v,k])=>'<div class="panel"><small>'+k+'</small><h2>'+v+'</h2></div>').join('')+`</div>
-  <div class="panel stress"><h2>Harder questions</h2>
-  <p>For ${stress.challenge.total} indirect questions the right section came first ${stress.challenge.correct} times. On a separate set of ${stress.holdout.total} questions, ${stress.holdout.section} found the right section and ${stress.holdout.correct} extracts contained the required fact.</p>
-  <p>Of ${stress.holdout_absent.total} missing answers on that separate set, the search declined ${stress.holdout_absent.correct}. A weak match still counts as a returned passage here. Check the source before replying.</p></div>
+  <div class="panel stress"><h2>Did the extract include the requested detail?</h2>
+  <p>We froze both versions before testing on ${blind.after.total} new questions. A hit requires the right policy and the labeled phrase in the extract.</p>
+  <table><thead><tr><th>New questions</th><th>Before</th><th>Now</th></tr></thead>
+  <tbody><tr><td>Right section</td><td>${blind.before.sections} / ${blind.before.total}</td><td>${blind.after.sections} / ${blind.after.total}</td></tr>
+  <tr><td>Required detail</td><td>${blind.before.facts} / ${blind.before.total}</td><td>${blind.after.facts} / ${blind.after.total}</td></tr></tbody></table>
+  <p>The revision fixed ${blind.gained} extracts and lost ${blind.lost}. On the original questions used to improve the system, coverage rose from ${holdout.before.facts} to ${holdout.after.facts} of ${holdout.after.total}. For indirect questions, ${stress.challenge.correct} of ${stress.challenge.total} found the right section.</p>
+  <p class="warn">For ${absent.after.total} new questions with no answer, TrailDesk declined ${absent.after.no_match} and flagged ${absent.after.review}. It returned ${absent.after.normal} unrelated extracts without a weak-match warning.</p></div>
   <div class="panel"><h2>Does grounding help?</h2><p>We compared the generated draft and the final extract against a separately written reference for each question.</p>
   <table><thead><tr><th>Output</th><th>ROUGE-L</th><th>BLEU</th></tr></thead>
   <tbody><tr><td>FLAN-T5 draft</td><td>${m.draft_rougeL}</td><td>${m.draft_bleu}</td></tr>

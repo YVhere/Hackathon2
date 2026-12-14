@@ -34,13 +34,13 @@ The draft helps rank sentences. The agent sees the selected sentences straight f
 
 ## 2:55–4:05 · Slide 3 · The harder test
 
-My first test looked almost too good. The search found the right section first for all twenty-four basic questions. So I tested a harder question. Even when the tool finds the right page, does it show the fact that matters?
+On twenty-four basic questions, search found the right section every time. But on a harder set, four answers missed the detail the agent needed. For example, the tool found the invoice policy and left out the sentence about sending another copy by email.
 
-On a separate set of twenty-four questions, it found the right section twenty-three times. The extract contained the required detail twenty times. For instance, it found the invoice policy but sometimes left out the sentence explaining how to get another copy by email.
+I improved ranking and sentence selection. All four examples now pass. Since I had seen those questions, I froze the code and tested both versions on forty-eight fresh questions about the same handbooks.
 
-I also tried six questions where the answer was missing. The tool declined three. For the other three it showed a weak match with a warning. The agent has to check it, and the copy button is hidden.
+Both versions found the right section forty-five times. The required detail appeared in thirty-nine answers before and forty-two after.
 
-These are synthetic examples. They tell us where to look for mistakes before trying this with a real support team.
+What happens when the handbook is silent? On twelve new questions, the tool declined three, flagged seven, and showed two unrelated extracts without a warning. That is why an agent still checks the source. These are synthetic tests.
 
 ## 4:05–5:00 · Slide 4 · The business decision
 

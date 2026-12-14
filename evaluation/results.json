@@ -2,18 +2,18 @@
   "metrics": {
     "queries": 24,
     "passages": 24,
-    "index_ms": 39,
-    "median_ms": 19.5,
+    "index_ms": 41,
+    "median_ms": 15.0,
     "answered": 24,
     "precision@1": 1.0,
     "recall@1": 1,
     "precision@3": 0.3333,
     "recall@3": 1,
-    "summary_rougeL": 0.5315,
-    "summary_bleu": 23.58,
-    "draft_rougeL": 0.2484,
-    "draft_bleu": 4.15,
-    "conditional_ppl": 6.29
+    "summary_rougeL": 0.533,
+    "summary_bleu": 23.81,
+    "draft_rougeL": 0.2069,
+    "draft_bleu": 4.48,
+    "conditional_ppl": 7.15
   },
   "rows": [
     {
@@ -26,11 +26,11 @@
         "Standard returns"
       ],
       "cosine": 0.623,
-      "ms": 31,
+      "ms": 18,
       "summary": "Do not pack or ship a wet tent. Air-dry the tent completely before sending it back for inspection.",
-      "draft": "Avoid shipping a wet tent.",
+      "draft": "No",
       "nll": [
-        17.14775839012004,
+        14.471868478140848,
         12
       ]
     },
@@ -44,11 +44,11 @@
         "Late rental returns"
       ],
       "cosine": 0.7518,
-      "ms": 15,
+      "ms": 14,
       "summary": "Customers may return unused gear within 30 days of delivery. Include the order number and keep the original tags attached.",
       "draft": "30 days",
       "nll": [
-        34.3793199339163,
+        39.95472519995854,
         20
       ]
     },
@@ -62,11 +62,11 @@
         "Rental cancellations"
       ],
       "cosine": 0.7383,
-      "ms": 16,
+      "ms": 13,
       "summary": "Hiking boots worn only indoors can be exchanged for another size within 14 days of delivery. Boots worn on an outdoor trail are ineligible for a size exchange.",
-      "draft": "Yes",
+      "draft": "yes",
       "nll": [
-        20.662246438898723,
+        25.523028875430995,
         13
       ]
     },
@@ -80,11 +80,11 @@
         "Refund timing"
       ],
       "cosine": 0.6424,
-      "ms": 27,
+      "ms": 44,
       "summary": "The original buyer will not be notified. Credit is issued by email after inspection.",
-      "draft": "The original buyer will not be notified.",
+      "draft": "The original buyer will not be notified. Credit is issued by email after inspection.",
       "nll": [
-        20.19235649932856,
+        27.460672335975367,
         14
       ]
     },
@@ -98,11 +98,11 @@
         "Standard returns"
       ],
       "cosine": 0.5493,
-      "ms": 23,
+      "ms": 93,
       "summary": "If tracking says delivered but the parcel is missing, check with neighbors and the building reception. Wait 24 hours after the delivery scan before opening a missing parcel case.",
-      "draft": "Wait 24 hours.",
+      "draft": "Check with neighbors and the building reception. Wait 24 hours after the delivery scan before opening a missing parcel case. Provide the order number when reporting the loss.",
       "nll": [
-        32.555726501188545,
+        28.76329202313331,
         17
       ]
     },
@@ -116,11 +116,11 @@
         "Split shipments"
       ],
       "cosine": 0.4338,
-      "ms": 21,
+      "ms": 15,
       "summary": "A shipping address can be edited until the warehouse prints the shipping label. After that, contact the carrier to request a redirect.",
-      "draft": "Reroute the shipment.",
+      "draft": "No",
       "nll": [
-        39.60546648966263,
+        43.57518926473236,
         19
       ]
     },
@@ -134,11 +134,11 @@
         "Standard returns"
       ],
       "cosine": 0.5758,
-      "ms": 15,
+      "ms": 12,
       "summary": "Express orders placed before noon on a weekday ship the same day. Later orders leave on the next business day.",
-      "draft": "before noon",
+      "draft": "Monday",
       "nll": [
-        52.92613683616181,
+        51.561032486781045,
         16
       ]
     },
@@ -152,11 +152,11 @@
         "Discount codes"
       ],
       "cosine": 0.6692,
-      "ms": 12,
+      "ms": 11,
       "summary": "Each box has a separate tracking link. Customers pay the shipping fee only once.",
       "draft": "No",
       "nll": [
-        29.719758493416624,
+        31.773216756585747,
         13
       ]
     },
@@ -170,11 +170,11 @@
         "Backpack zippers"
       ],
       "cosine": 0.6506,
-      "ms": 37,
+      "ms": 26,
       "summary": "For a snapped tent pole, send a photo of the break and the tent model number to the repair desk. A replacement pole section can be shipped separately.",
-      "draft": "Get a photo of the break and the tent model number.",
+      "draft": "Attach the tent to the repair desk.",
       "nll": [
-        13.371157389631666,
+        14.805491977632531,
         17
       ]
     },
@@ -188,11 +188,11 @@
         "Sleeping pad leaks"
       ],
       "cosine": 0.6659,
-      "ms": 14,
+      "ms": 19,
       "summary": "A backpack zipper with a manufacturing fault is repaired free of charge for two years from purchase. Damage caused by overpacking is excluded.",
-      "draft": "refund",
+      "draft": "unanswerable",
       "nll": [
-        43.52539026007861,
+        44.64443760371689,
         23
       ]
     },
@@ -206,11 +206,11 @@
         "Wet tents"
       ],
       "cosine": 0.5657,
-      "ms": 27,
+      "ms": 14,
       "summary": "Request a patch kit through the repair form. The first patch kit is free for each sleeping pad.",
-      "draft": "Obtain a patch kit.",
+      "draft": "Yes.",
       "nll": [
-        49.49669020085952,
+        53.97320547432468,
         18
       ]
     },
@@ -224,11 +224,11 @@
         "Rental cancellations"
       ],
       "cosine": 0.5267,
-      "ms": 42,
+      "ms": 19,
       "summary": "Workshop repairs usually take 10 business days after the item arrives. The technician must obtain approval before charging for extra work.",
-      "draft": "Remain in the workshop for at least 30 days.",
+      "draft": "30 days",
       "nll": [
-        33.51725374053354,
+        37.03879687080797,
         16
       ]
     },
@@ -242,11 +242,11 @@
         "Rental deposits"
       ],
       "cosine": 0.6753,
-      "ms": 24,
+      "ms": 18,
       "summary": "Cancel a gear rental at least 48 hours before pickup for a full refund. Later cancellations receive half the rental fee as store credit.",
-      "draft": "a day before pickup",
+      "draft": "48 hours",
       "nll": [
-        29.183196387753966,
+        30.86235444853342,
         16
       ]
     },
@@ -260,11 +260,11 @@
         "Rental collection"
       ],
       "cosine": 0.6966,
-      "ms": 26,
-      "summary": "A late return costs one extra day of rental per overdue day. Call the store before closing to request an extension.",
-      "draft": "Call the store to request an extension.",
+      "ms": 39,
+      "summary": "Rental equipment is due by 6 pm on the last booked day. A late return costs one extra day of rental per overdue day.",
+      "draft": "I will be charged one extra day of rental per overdue day.",
       "nll": [
-        41.09485087204407,
+        40.22822379312233,
         20
       ]
     },
@@ -278,11 +278,11 @@
         "Rental cancellations"
       ],
       "cosine": 0.6919,
-      "ms": 15,
+      "ms": 14,
       "summary": "A deposit of $100 is held on the payment card when collecting rented gear. The hold is released after the equipment passes inspection.",
       "draft": "$100",
       "nll": [
-        22.85390775402219,
+        21.47584686357715,
         12
       ]
     },
@@ -296,11 +296,11 @@
         "Late rental returns"
       ],
       "cosine": 0.5304,
-      "ms": 48,
+      "ms": 21,
       "summary": "Bring a photo ID and the reservation email to collect rental equipment. Check the kit with a staff member before leaving.",
-      "draft": "Bring a photo ID and a reservation email. Bring rented gear.",
+      "draft": "Photo ID and reservation email",
       "nll": [
-        14.024740566717568,
+        15.703802245983558,
         14
       ]
     },
@@ -318,7 +318,7 @@
       "summary": "After a return passes inspection, refunds reach the original payment method in 5 to 7 business days. The customer receives a confirmation email when the refund is issued.",
       "draft": "5 to 7 business days",
       "nll": [
-        25.224263761030066,
+        28.082590561527184,
         18
       ]
     },
@@ -332,11 +332,11 @@
         "Split shipments"
       ],
       "cosine": 0.6826,
-      "ms": 12,
+      "ms": 11,
       "summary": "Only one promotional code may be used per order. A discount code can be combined with a gift card.",
-      "draft": "Yes",
+      "draft": "No",
       "nll": [
-        13.060546402484734,
+        21.040075110600622,
         11
       ]
     },
@@ -350,11 +350,11 @@
         "Missing parcels"
       ],
       "cosine": 0.62,
-      "ms": 30,
+      "ms": 47,
       "summary": "If both charges settle, send support the two transaction dates and the order number. Never request a full card number.",
-      "draft": "Support the two transaction dates and the order number.",
+      "draft": "Support the two transaction dates and the order number. Never request a full card number.",
       "nll": [
-        31.3809520666439,
+        34.54865435721681,
         16
       ]
     },
@@ -368,11 +368,11 @@
         "Missing parcels"
       ],
       "cosine": 0.6957,
-      "ms": 18,
-      "summary": "To obtain a company invoice, enter the business name and tax ID at checkout. Download the invoice from the order history after dispatch.",
-      "draft": "Order History.",
+      "ms": 15,
+      "summary": "Download the invoice from the order history after dispatch. Support can resend an existing invoice by email.",
+      "draft": "Customer Support",
       "nll": [
-        22.926723580777022,
+        24.86904418236445,
         11
       ]
     },
@@ -386,11 +386,11 @@
         "Gift returns"
       ],
       "cosine": 0.4663,
-      "ms": 16,
+      "ms": 15,
       "summary": "Trail Club members earn one point for every dollar spent on gear. Rental fees and delivery charges earn no points.",
-      "draft": "No",
+      "draft": "no",
       "nll": [
-        23.472322072252602,
+        24.35923821864434,
         10
       ]
     },
@@ -404,11 +404,11 @@
         "Birthday voucher"
       ],
       "cosine": 0.7362,
-      "ms": 16,
+      "ms": 14,
       "summary": "Unused loyalty points expire 12 months after the date they were earned. An email reminder goes out 30 days before expiry.",
-      "draft": "30 days",
+      "draft": "12 months",
       "nll": [
-        21.090804053755615,
+        20.671274179831165,
         15
       ]
     },
@@ -422,11 +422,11 @@
         "Rental deposits"
       ],
       "cosine": 0.6014,
-      "ms": 15,
+      "ms": 14,
       "summary": "Members receive a $15 birthday voucher by email on the first day of their birthday month. The voucher expires at the end of that month.",
       "draft": "$15",
       "nll": [
-        36.271512234049126,
+        42.474676921136286,
         17
       ]
     },
@@ -440,11 +440,11 @@
         "Reward points"
       ],
       "cosine": 0.6988,
-      "ms": 12,
+      "ms": 11,
       "summary": "Up to four people can share a family membership. The primary member invites others by email from the account settings.",
       "draft": "4",
       "nll": [
-        12.488693041388109,
+        9.885804503425732,
         12
       ]
     }

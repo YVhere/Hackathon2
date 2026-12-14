@@ -21,8 +21,8 @@
       "total": 6
     },
     "holdout": {
-      "correct": 20,
-      "section": 23,
+      "correct": 24,
+      "section": 24,
       "total": 24
     },
     "holdout_absent": {
@@ -94,7 +94,7 @@
       "required": null,
       "predicted": "Duplicate charges",
       "cosine": 0.4567,
-      "summary": "If both charges settle, send support the two transaction dates and the order number. Never request a full card number.",
+      "summary": "A second pending card charge may be a temporary authorization. If both charges settle, send support the two transaction dates and the order number.",
       "correct_section": false,
       "success": false
     },
@@ -105,7 +105,7 @@
       "required": null,
       "predicted": "Broken tent poles",
       "cosine": 0.4704,
-      "summary": "For a snapped tent pole, send a photo of the break and the tent model number to the repair desk. A replacement pole section can be shipped separately.",
+      "summary": "A replacement pole section can be shipped separately. Keep the tent body at home.",
       "correct_section": true,
       "success": true
     },
@@ -127,7 +127,7 @@
       "required": null,
       "predicted": "Duplicate charges",
       "cosine": 0.5283,
-      "summary": "If both charges settle, send support the two transaction dates and the order number. Never request a full card number.",
+      "summary": "A second pending card charge may be a temporary authorization. If both charges settle, send support the two transaction dates and the order number.",
       "correct_section": true,
       "success": true
     },
@@ -160,7 +160,7 @@
       "required": null,
       "predicted": "Rental collection",
       "cosine": 0.4527,
-      "summary": "Check the kit with a staff member before leaving. Pickup starts at 9 am.",
+      "summary": "Bring a photo ID and the reservation email to collect rental equipment. Check the kit with a staff member before leaving.",
       "correct_section": false,
       "success": false
     },
@@ -193,7 +193,7 @@
       "required": null,
       "predicted": "Wet tents",
       "cosine": 0.4867,
-      "summary": "Include all poles, stakes and the rainfly. If the tent leaked, attach photos of the leak to the return request.",
+      "summary": "Do not pack or ship a wet tent. Air-dry the tent completely before sending it back for inspection.",
       "correct_section": false,
       "success": false
     },
@@ -292,7 +292,7 @@
       "required": "combined with a gift card",
       "predicted": "Discount codes",
       "cosine": 0.6732,
-      "summary": "A discount code can be combined with a gift card. Apply the code at checkout before paying.",
+      "summary": "Only one promotional code may be used per order. A discount code can be combined with a gift card.",
       "correct_section": true,
       "success": true
     },
@@ -534,7 +534,7 @@
       "required": null,
       "predicted": "Express delivery",
       "cosine": 0.4426,
-      "summary": "Express orders placed before noon on a weekday ship the same day. Later orders leave on the next business day.",
+      "summary": "Later orders leave on the next business day. Express shipping is unavailable for oversized kayaks.",
       "correct_section": false,
       "success": false
     },
@@ -544,7 +544,7 @@
       "gold": null,
       "required": null,
       "predicted": null,
-      "cosine": 0.3173,
+      "cosine": 0.3044,
       "summary": "",
       "correct_section": true,
       "success": true
@@ -567,7 +567,7 @@
       "required": "half the rental fee",
       "predicted": "Rental cancellations",
       "cosine": 0.5293,
-      "summary": "Cancel a gear rental at least 48 hours before pickup for a full refund. Later cancellations receive half the rental fee as store credit.",
+      "summary": "Later cancellations receive half the rental fee as store credit. Missed pickups receive no refund.",
       "correct_section": true,
       "success": true
     },
@@ -611,9 +611,9 @@
       "required": "original payment method",
       "predicted": "Refund timing",
       "cosine": 0.4506,
-      "summary": "The customer receives a confirmation email when the refund is issued. Bank processing times can vary.",
+      "summary": "After a return passes inspection, refunds reach the original payment method in 5 to 7 business days. The customer receives a confirmation email when the refund is issued.",
       "correct_section": true,
-      "success": false
+      "success": true
     },
     {
       "dataset": "holdout",
@@ -644,9 +644,9 @@
       "required": "resend an existing invoice by email",
       "predicted": "Business invoices",
       "cosine": 0.6019,
-      "summary": "To obtain a company invoice, enter the business name and tax ID at checkout. Download the invoice from the order history after dispatch.",
+      "summary": "Download the invoice from the order history after dispatch. Support can resend an existing invoice by email.",
       "correct_section": true,
-      "success": false
+      "success": true
     },
     {
       "dataset": "holdout",
@@ -752,11 +752,11 @@
       "query": "When is it too late to correct the destination on my shipping order?",
       "gold": "Changing an address",
       "required": "prints the shipping label",
-      "predicted": "Missing parcels",
-      "cosine": 0.512,
-      "summary": "If tracking says delivered but the parcel is missing, check with neighbors and the building reception. Wait 24 hours after the delivery scan before opening a missing parcel case.",
-      "correct_section": false,
-      "success": false
+      "predicted": "Changing an address",
+      "cosine": 0.507,
+      "summary": "A shipping address can be edited until the warehouse prints the shipping label. After that, contact the carrier to request a redirect.",
+      "correct_section": true,
+      "success": true
     },
     {
       "dataset": "holdout",
@@ -776,9 +776,9 @@
       "required": "different warehouses",
       "predicted": "Split shipments",
       "cosine": 0.5011,
-      "summary": "Each box has a separate tracking link. Customers pay the shipping fee only once.",
+      "summary": "An order may arrive in separate boxes when items ship from different warehouses. Each box has a separate tracking link.",
       "correct_section": true,
-      "success": false
+      "success": true
     },
     {
       "dataset": "holdout",
@@ -842,7 +842,7 @@
       "required": null,
       "predicted": "Wet tents",
       "cosine": 0.5061,
-      "summary": "Do not pack or ship a wet tent. Air-dry the tent completely before sending it back for inspection.",
+      "summary": "Include all poles, stakes and the rainfly. If the tent leaked, attach photos of the leak to the return request.",
       "correct_section": false,
       "success": false
     },
